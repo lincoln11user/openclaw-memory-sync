@@ -1,0 +1,24 @@
+{
+  "name": "openclaw-memory-sync",
+  "version": "1.0.0",
+  "description": "OpenClaw Memory Synchronization Hub — sync memories across multiple OpenClaw instances on different devices",
+  "main": "server/src/index.js",
+  "scripts": {
+    "start": "node server/src/index.js",
+    "dev": "nodemon server/src/index.js",
+    "agent": "node agent/src/sync.js",
+    "setup": "npm install && cd server && npm install && cd ../agent && npm install"
+  },
+  "keywords": [
+    "openclaw",
+    "memory",
+    "sync",
+    "knowledge-management",
+    "distributed-systems"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/USER/openclaw-memory-sync"
+  }
+}

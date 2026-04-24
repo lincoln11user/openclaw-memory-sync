@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install server dependencies
+        run: |
+          cd server && npm install
+
+      - name: Install agent dependencies
+        run: |
+          cd agent && npm install
+
+      - name: Start server in background
+        run: |
+          cd server && npm start &
+        env:
+          SYNC_SECRET: test-secret
+          PORT: 3000
+
+      - name: Run agent sync smoke test
+        run: |
+          sleep 3
+          curl -s http://localhost:3000/health
+
+      - name: Test push endpoint
+        run: |
+          curl -s -X POST http://localhost:3000/memory/push \
+            -H "Authorization: Bearer test-secret" \
+            -H "Content-Type: application/json" \
+            -d '{"deviceId":"test-device","files":[{"path":"test.md","content":"hello","updatedAt":1}]}'
